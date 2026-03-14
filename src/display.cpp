@@ -1,7 +1,6 @@
 #include <Wire.h>
 #include <Arduino.h>
 #include <Adafruit_I2CDevice.h>
-#include <Adafruit_Sensor.h>
 #include <U8g2lib.h>
 
 // Setup OLED Display

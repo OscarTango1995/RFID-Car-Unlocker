@@ -29,8 +29,8 @@ struct CommandPacket
     uint8_t seqNum;
     uint8_t payload;
 };
-
-uint8_t immobilizerMac[] = {0x6C, 0xC8, 0x40, 0x07, 0x27, 0x80}; // replace with real MAC
+//rfd mac:70:04:1D:38:8B:F8
+uint8_t immobilizerMac[] = {0x78, 0x1C, 0x3C, 0xE2, 0xD8, 0x64}; // replace with real MAC
 
 void sendAck(uint8_t command, uint8_t sequence, const uint8_t *mac)
 {
@@ -60,11 +60,6 @@ void onDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len)
     case LOCK_CMD:
         Serial.println("lock car");
         lockCar();
-        sendAck(packet.cmd, packet.seqNum, mac);
-        break;
-    case TRUNK_RELEASE_CMD:
-        Serial.println("unlock trunk");
-        unLockTrunk();
         sendAck(packet.cmd, packet.seqNum, mac);
         break;
     case PANIC_CMD:

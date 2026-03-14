@@ -9,7 +9,6 @@ bool isLocked = false;
 bool isLock = false;
 unsigned long autoLockTimeout = 15000;
 int lockStatusButtonPin = 20;
-int trunkButtonPin = 21;
 bool lastButtonState = HIGH; // Assume the button starts unpressed (HIGH)
 int unAunthorized = 0;       // Counter for unauthorized attempts
 bool displayOn = true;
@@ -24,7 +23,6 @@ unsigned long maxBlinkTime = 3600000;
 bool blinkEnabled = true;
 unsigned long startMillis = 0;
 bool carUnlocked = true;
-bool previousTrunkButtonState = HIGH; // Store the previous button state
 unsigned long lastScanTime = 0;
 const unsigned long scanInterval = 200;
 bool triggerPanic = false;
@@ -57,20 +55,6 @@ void blinkLED()
   }
 }
 
-void checkTrunk()
-{
-  int currentTrunkButtonState = digitalRead(trunkButtonPin);
-
-  // Detect when button is first pressed (transition from HIGH → LOW)
-  if (carUnlocked && currentTrunkButtonState == LOW && previousTrunkButtonState == HIGH)
-  {
-    unLockTrunk(); // Execute only once per press
-  }
-
-  // Update previous state
-  previousTrunkButtonState = currentTrunkButtonState;
-}
-
 void setup()
 {
   Serial.begin(9600);
@@ -92,16 +76,13 @@ void setup()
   initESPNow();
   initRelays();
   pinMode(lockStatusButtonPin, INPUT_PULLUP);
-  pinMode(trunkButtonPin, INPUT_PULLUP);
   delay(300);
   drawDefaultScreen();
-  turnFollowMeLightsOn();
 }
 
 void loop()
 {
   blinkLED();
-  checkTrunk();
   unsigned int currentMillis = millis();
   if (currentMillis > displayTimeout && displayOn)
   {
@@ -115,7 +96,6 @@ void loop()
     scanCard();
   }
 
-  handleFollowMeLights();
   remoteFollowMeLights(isStarted);
 
   if (isStarted)
@@ -130,5 +110,4 @@ void loop()
     triggerPanic = false;
     panicInvoked=false;
   }
-
 }

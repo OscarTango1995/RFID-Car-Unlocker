@@ -19,7 +19,7 @@ bool authorizedEntry = false;
 Adafruit_PN532 nfc(SDA_PIN, SCL_PIN);
 
 // List of authorized UIDs
-const String authorizedUIDs[] = {"35.65.238.39", "147.250.113.52"};
+const String authorizedUIDs[] = {"222.227.105.6", "17.2.192.93"};
 const int authorizedCount = sizeof(authorizedUIDs) / sizeof(authorizedUIDs[0]);
 
 String tagId = "None", dispTag = "None";
@@ -142,6 +142,6 @@ void scanCard()
         }
     }
 
-    delay(100); // Give PN532 time to recover
+    delay(100); 
     busy = false;
 }
